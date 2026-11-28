@@ -6,7 +6,7 @@ Sanitized workflow skills and T3/Beeper integration material.
 
 Installing the T3 connector for the first time? Follow the [first-install quickstart](plugins/t3-native/QUICKSTART.md). It gives the shortest hosted-assistant path, the older-server fallback, and a table for the usual failures. If your connection already works, keep it. To separate transport, URL discovery, and consent-page decisions, read [connection choices compared](plugins/t3-native/CONNECTION_MODES.md).
 
-For the read-only checks behind that page, see the [setup and preflight guide](plugins/t3-native/SETUP_AND_PREFLIGHT.md).
+For the read-only checks behind that page, see the [setup and preflight guide](plugins/t3-native/SETUP_AND_PREFLIGHT.md). For packaging and offline verification, see [packaging skills and connectors](docs/plugin-packaging.md).
 
 ## Native T3 connector source
 
