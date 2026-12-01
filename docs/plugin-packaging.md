@@ -10,3 +10,9 @@ A **live connector** exposes tools backed by a service. Keep its configuration a
 2. Review the staged archive, not just the source directory. Keep out credentials, private URLs and machine paths, account identifiers, user files, and generated caches. Use synthetic fixtures in examples and tests.
 3. Exercise the documented commands from the extracted package with synthetic input. Check failure behavior as well, such as an absent dependency or an existing output file. State which dependencies and commands were actually tested.
 4. Record artifact validation, installation, skill discovery, command execution, and live access as separate results. An upload or catalog entry alone does not prove that a skill ran or a connector reached the service.
+
+## Promote in stages
+
+- Check for an existing skill or plugin before creating one. Record the target surface and the exact version you verified so upgrades don't turn into duplicate installs.
+- In the target assistant, find the skill in its catalog and load its instructions. If the skill needs an external service, test an authorized read separately. A skill that delegates to a connected computer is not a direct cloud connector; name the required computer without disclosing private host details.
+- If the workspace blocks an app, stop live verification and use synthetic fixtures to test what you can offline. Keep the connection marked unverified. Don't create a duplicate app or change access merely to make a test pass.
