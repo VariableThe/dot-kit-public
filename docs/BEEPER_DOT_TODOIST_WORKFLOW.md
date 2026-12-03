@@ -28,6 +28,6 @@ Use this pattern to turn explicitly authorized chat commitments into private tas
 
 ## Keep sending separate
 
-This workflow never sends Beeper messages. If building a separate approval-gated sender, independently verify the owner's approval for an immutable preview showing the exact content, concrete account/chat, and reply target. Reject mutable or merged destinations; bind approval to one send and verify the actual routed chat. A typed flag or chat transcript is not enforcement. A separate approval UI and protected sender are deployment work, not provided by this runbook.
+This workflow never sends Beeper messages. If building a separate approval-gated sender, independently verify the owner's approval for an immutable preview showing the exact content, concrete account/chat, and reply target. At send acceptance, re-resolve the concrete destination and verify the current, unrevoked approval before transport. Reject changed or merged destinations, consume approval once, and separately verify the resulting message and routed chat. Do not resend after uncertain acceptance. A typed flag or chat transcript is not enforcement. A separate approval UI and protected sender are deployment work, not provided by this runbook.
 
 Use only synthetic examples in the repository. Do not publish account IDs, chat text, private URLs, credentials, or machine settings.
