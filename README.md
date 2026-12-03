@@ -61,3 +61,7 @@ The pinned upstream T3 source has its own MIT license and third-party notices, p
 ## T3 completion monitor
 
 The native connector integration includes a [caller-side completion monitor](plugins/t3-native/COMPLETION_MONITOR.md). It keeps event-wait and result-read handling together while leaving task ownership, durable storage, permissions and user delivery with the caller.
+
+## Beeper and Todoist
+
+[Beeper, Dot and Todoist workflow](docs/BEEPER_DOT_TODOIST_WORKFLOW.md) is a reusable runbook for read-only chat checks, private task reconciliation and approval boundaries.
