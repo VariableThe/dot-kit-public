@@ -41,9 +41,32 @@ Its result never echoes the URL and does not prove reachability, consent, or wri
 
 The Python adapter is not represented as the deployed native connector. The Beeper facade cannot send messages. This repository includes no credentials, private host configuration, standalone controller CLI, or hosted service. Installing or cloning it grants no data access or action permission.
 
+## Installing a skill
+
+Keep the whole skill folder together, including its metadata and icon.
+The T3 skill also links to two guides under `plugins/t3-native/`. If you
+copy only `skills/start-t3-thread/`, those links break. Keep the checkout
+layout or make the matching [completion workflow](plugins/t3-native/COMPLETION_MONITOR.md)
+and [active monitor guide](plugins/t3-native/ACTIVE_MONITOR.md) available
+alongside the package. Installing the instructions alone does not set up
+the required runtime or journal.
+
 ## Offline tests
 
-The Python tests require Python 3.10 or newer, pytest, requests, and cryptography. From the repository root, run the suites separately because some modules share names:
+From the repository root, check the generated runtime and run the native
+monitor tests. These use Node.js and Python 3 on a system with `fcntl`
+(such as Linux). They don't need the upstream submodule or a live account.
+
+```sh
+node plugins/t3-native/build-runtime.mjs --check
+node --test plugins/t3-native/*.test.mjs
+for suite in plugins/t3-native/*.test.py; do
+  python3 -B "$suite" || exit 1
+done
+```
+
+The Python adapter tests require Python 3.10 or newer, pytest, requests,
+and cryptography. Run the suites separately because some modules share names:
 
 ```sh
 export PYTHONPATH=".:plugins/ecosystem_connectivity/t3mcp_adapter:plugins/ecosystem_connectivity/t3mcp_adapter/tests"
@@ -53,6 +76,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest plugins/ecosystem_connectivity/t3mcp
 ```
 
 These tests do not contact live T3 or Beeper services, build upstream T3, or establish production readiness.
+
+See [Contributing](CONTRIBUTING.md) for package checks and how to rebuild the monitor.
 
 ## Licensing
 
