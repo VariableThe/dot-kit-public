@@ -1,0 +1,50 @@
+name: Offline tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  native-monitor:
+    name: Native monitor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node plugins/t3-native/build-runtime.mjs --check
+      - run: node --test plugins/t3-native/*.test.mjs
+      # The journal suites use the runner's python3.
+      - name: Python journal tests
+        run: |
+          for suite in plugins/t3-native/*.test.py; do
+            python3 -B "$suite" || exit 1
+          done
+
+  python-adapters:
+    name: Python adapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: ".:plugins/ecosystem_connectivity/t3mcp_adapter:plugins/ecosystem_connectivity/t3mcp_adapter/tests"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python3 -m pip install pytest requests cryptography
+      # Some modules share names across these suites, so they run separately.
+      - run: python3 -m pytest tests -p no:cacheprovider
+      - run: python3 -m pytest plugins/ecosystem_connectivity/tests -p no:cacheprovider
+      - run: python3 -m pytest plugins/ecosystem_connectivity/t3mcp_adapter/tests -p no:cacheprovider
